@@ -8,6 +8,7 @@
 
 #include "postgres.h"
 
+#include </home/richardyao/aaa.h>
 #include <signal.h>
 #include <unistd.h>
 #include <sys/stat.h>
@@ -51,6 +52,8 @@
 #include "neon.h"
 #include "neon_walreader.h"
 #include "walproposer.h"
+
+
 
 #define XLOG_HDR_SIZE (1 + 8 * 3)	/* 'w' + startPos + walEnd + timestamp */
 #define XLOG_HDR_START_POS 1	/* offset of start position in wal sender*
@@ -161,6 +164,12 @@ init_walprop_config(bool syncSafekeepers)
 PGDLLEXPORT void
 WalProposerSync(int argc, char *argv[])
 {
+	aaa_printf("WalProposerSync\n");
+	aaa_printf("argc: %d\n", argc);
+	for (int i = 0; i < argc; i++) {
+		aaa_printf("argv[%d]: %s\n", i, argv[i]);
+	}
+
 	WalProposer *wp;
 
 	init_walprop_config(true);
