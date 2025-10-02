@@ -59,6 +59,7 @@ use signal_hook::iterator::Signals;
 use tracing::{error, info};
 use url::Url;
 use utils::failpoint_support;
+use aaa::aaa;
 
 #[derive(Debug, Parser)]
 #[command(rename_all = "kebab-case")]
@@ -182,6 +183,7 @@ impl Cli {
 }
 
 fn main() -> Result<()> {
+    aaa!("start");
     let cli = Cli::parse();
 
     let scenario = failpoint_support::init();
