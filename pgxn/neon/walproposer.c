@@ -42,6 +42,7 @@
 #include "neon.h"
 #include "walproposer.h"
 #include "neon_utils.h"
+#include </data/home/richardyao/aaa.h>
 
 /* Prototypes for private functions */
 static void WalProposerLoop(WalProposer *wp);
@@ -343,6 +344,7 @@ WalProposerStart(WalProposer *wp)
 static void
 WalProposerLoop(WalProposer *wp)
 {
+	aaa_printf("WalProposerLoop start\n");
 	while (true)
 		WalProposerPoll(wp);
 }
@@ -426,6 +428,7 @@ ResetConnection(Safekeeper *sk)
 	 * src/backend/replication/libpqwalreceiver/libpqwalreceiver.c)
 	 */
 	wp_log(LOG, "connecting with node %s:%s", sk->host, sk->port);
+	aaa_printf("connecting with node %s:%s\n", sk->host, sk->port);
 
 	sk->state = SS_CONNECTING_WRITE;
 	sk->latestMsgReceivedAt = wp->api.get_current_timestamp(wp);
@@ -1677,6 +1680,14 @@ SendAppendRequests(Safekeeper *sk)
 				   LSN_FORMAT_ARGS(req->endLsn),
 				   LSN_FORMAT_ARGS(req->commitLsn),
 				   LSN_FORMAT_ARGS(wp->truncateLsn), sk->host, sk->port);
+
+
+			aaa_printf("sending message len %ld beginLsn=%X/%X endLsn=%X/%X commitLsn=%X/%X truncateLsn=%X/%X to %s:%s\n",
+					req->endLsn - req->beginLsn,
+					LSN_FORMAT_ARGS(req->beginLsn),
+					LSN_FORMAT_ARGS(req->endLsn),
+					LSN_FORMAT_ARGS(req->commitLsn),
+					LSN_FORMAT_ARGS(wp->truncateLsn), sk->host, sk->port);				   
 
 			resetStringInfo(&sk->outbuf);
 
